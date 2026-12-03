@@ -11,6 +11,7 @@ on:
       - "Cargo.toml"
       - "Cargo.lock"
       - "clippy.toml"
+      - "rust-toolchain.toml"
   pull_request:
     branches: ["master"]
     paths:
@@ -20,6 +21,7 @@ on:
       - "Cargo.toml"
       - "Cargo.lock"
       - "clippy.toml"
+      - "rust-toolchain.toml"
 
 permissions:
   contents: read
@@ -29,5 +31,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: rustup update nightly && rustup component add clippy
       - run: cargo clippy

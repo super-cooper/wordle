@@ -10,6 +10,7 @@ on:
       - ".github/workflows/test.yaml"
       - "Cargo.toml"
       - "Cargo.lock"
+      - "rust-toolchain.toml"
   pull_request:
     branches: ["master"]
     paths:
@@ -18,6 +19,7 @@ on:
       - ".github/workflows/test.yaml"
       - "Cargo.toml"
       - "Cargo.lock"
+      - "rust-toolchain.toml"
 
 permissions:
   contents: read
@@ -25,31 +27,28 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        toolchain:
-          - stable
-          - beta
-          - nightly
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
             ~/.cargo/registry/index/
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
+            ~/.rustup/toolchains/
             target/
-          key: ${{ runner.os }}-cargo-${{ matrix.toolchain }}
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
       - name: Install toolchain
-        run: |
-          rustup default ${{ matrix.toolchain }}
-          rustup update
-          cargo update
+        run: cargo install --locked cargo-llvm-cov
       - name: Run tests
-        run: |
-          cargo llvm-cov --all-features --workspace --doctests --lcov --output-path lcov.info
+        run: cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
+      # This is required because llvm-cov only can run doctests on nightly.
+      # Eventually, this can be replaced with llvm-cov --doctests.
+      - name: Run doctests
+        run: cargo test --doc
       - name: Upload coverage report
         uses: codecov/codecov-action@v7
         with:

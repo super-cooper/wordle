@@ -47,7 +47,7 @@ hooks = [
     id = "rustfmt",
     name = "Format Rust",
     language = "system",
-    entry = "cargo fmt --",
+    entry = "cargo +nightly fmt --",
     files = "\\.rs$|^Cargo\\.(toml|lock)$|^rust-toolchain\\.toml$|^rustfmt\\.toml$",
     pass_filenames = false,
   },
