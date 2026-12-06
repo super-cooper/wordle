@@ -12,7 +12,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
-rev = "v1.4.1"
+rev = "v1.10.0"
 hooks = [
   { id = "tombi-lint", name = "Lint TOML" },
   { id = "tombi-format", name = "Format TOML" },
