@@ -202,6 +202,11 @@ impl LetterSpace {
     }
 }
 
+const _: () = assert!(
+    WORD_LENGTH <= u8::MAX as usize,
+    "WORD_LENGTH cannot be represented within a single byte"
+);
+
 impl Default for LetterSpace {
     fn default() -> Self {
         Self {
