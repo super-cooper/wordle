@@ -28,7 +28,7 @@ rules:
         - prek
       scopesByType:
         build: [cargo]
-        ci: [actions, prek]
+        ci: [actions, prek, dependabot]
         feat: &code []
         fix: *code
         perf: *code
