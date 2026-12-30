@@ -3,6 +3,8 @@ version: 2
 updates:
   - package-ecosystem: cargo
     directory: "/"
+    allow:
+      - dependency-type: all
     schedule:
       interval: weekly
       day: saturday
@@ -15,14 +17,17 @@ updates:
       semver-patch-days: 14
     commit-message:
       prefix: build(cargo)
+
   - package-ecosystem: "github-actions"
     directory: "/"
+    allow:
+      - dependency-type: all
     schedule:
       interval: weekly
       day: saturday
       time: "08:00"
       timezone: "America/New_York"
     cooldown:
-      default-days: 30
+      default-days: 14
     commit-message:
       prefix: ci(actions)
